@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>self care duck</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family: Nunito, sans-serif;
+    background-color:#ADD8E6;
+}
+
+/* title */
+
+h1{
+    font-weight:400;
+    margin-bottom:20px;
+}
+
+/* duck */
+
+.duck-container{
+    position:relative;
+}
+
+.duck{
+    font-size:90px;
+    transition:transform 0.6s ease;
+    cursor:pointer;
+}
+
+.duck:hover{
+    transform:scale(1.05);
+}
+
+/* buttons */
+
+.buttons{
+    margin-top:25px;
+}
+
+button{
+    border:none;
+    padding:10px 18px;
+    margin:8px;
+    border-radius:20px;
+    background:#ffffff;
+    font-size:14px;
+    cursor:pointer;
+    transition:background 0.4s ease;
+}
+
+/* message */
+
+.message{
+    margin-top:25px;
+    min-height:30px;
+    font-size:16px;
+    opacity:0;
+    transition:opacity 1.2s ease;
+}
+
+.show{
+    opacity:1;
+}
+
+/* floating kiss */
+
+.kiss{
+    position:absolute;
+    font-size:24px;
+    animation:float 1.5s ease forwards;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-120px); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>hi. you look tired.</h1>
+  
+  <div class="duck" id="duck">🦆</div>
+
+<div class="buttons">
+<button onclick="hug()">need a hug</button>
+<button onclick="kiss()">kiss</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<script>
+
+const duck = document.getElementById("duck")
+const message = document.getElementById("message")
+const tear = document.getElementById("tear")
+
+function showMessage(text){
+    message.innerText = text
+    message.classList.add("show")
+}
+
+/* hug interaction */
+
+function hug(){
+    duck.style.transform = "scale(1.2)"
+    showMessage("come here. you deserve a hug.")
+    setTimeout(()=>duck.style.transform="scale(1)",800)
+}
+
+/* kiss interaction */
+
+function kiss(){
+    showMessage("mwah. i am proud of you.")
+
+    const heart = document.createElement("div")
+    heart.innerText = "💋"
+    heart.className="kiss"
+
+    heart.style.left = (window.innerWidth/2 + (Math.random()*80-40))+"px"
+    heart.style.top = (window.innerHeight/2 - 40)+"px"
+
+    document.body.appendChild(heart)
+
+    setTimeout(()=>heart.remove(),3000)
+}
+
+/* sad when leaving */
+
+document.addEventListener("mouseleave", function(e){
+    if(e.clientY <= 0){
+        showMessage("hey... before you go, remember you matter.")
+        tear.style.opacity="1"
+    }
+})
+
+</script>
+
+</body>
+</html>
